@@ -1,0 +1,45 @@
+# YOLO-ViT 皮肤病变检测系统 - 核心依赖
+# 支持平台: Windows / macOS / Linux
+# Python 版本: >= 3.8
+
+# ==================== 深度学习框架 ====================
+# PyTorch - 根据你的环境选择合适的版本:
+#   - GPU (CUDA 11.8): pip install torch==2.1.0+cu118 torchvision==0.16.0+cu118 --extra-index-url https://download.pytorch.org/whl/cu118
+#   - GPU (CUDA 12.1): pip install torch==2.1.0+cu121 torchvision==0.16.0+cu121 --extra-index-url https://download.pytorch.org/whl/cu121
+#   - CPU only:        pip install torch==2.1.0+cpu torchvision==0.16.0+cpu --extra-index-url https://download.pytorch.org/whl/cpu
+#   - 自动检测:        pip install torch torchvision (推荐)
+torch>=2.0.0,<3.0.0
+torchvision>=0.15.0,<1.0.0
+
+# ==================== YOLO 框架 ====================
+ultralytics>=8.0.0,<9.0.0
+
+# ==================== 图像处理 ====================
+opencv-python>=4.8.0,<5.0.0
+Pillow>=10.0.0,<11.0.0
+numpy>=1.24.0,<2.0.0
+
+# ==================== Web 界面 ====================
+gradio>=4.12.0,<5.0.0
+
+# ==================== 数据处理 ====================
+PyYAML>=6.0,<7.0
+pandas>=2.0.0,<3.0.0
+openpyxl>=3.1.0,<4.0.0  # Excel 导出支持
+
+# ==================== 可视化（可选）====================
+matplotlib>=3.7.0,<4.0.0
+seaborn>=0.13.0,<1.0.0
+
+# ==================== 科学计算（可选）====================
+scikit-learn>=1.3.0,<2.0.0
+scipy>=1.11.0,<2.0.0
+
+# ==================== 工具库 ====================
+tqdm>=4.66.0,<5.0.0
+psutil>=5.9.0,<6.0.0
+
+# ==================== 开发工具（可选）====================
+# pytest>=7.4.0
+# black>=23.0.0
+# flake8>=6.1.0

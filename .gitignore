@@ -1,0 +1,128 @@
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ==================== Virtual Environment ====================
+.venv/
+venv/
+ENV/
+env/
+.venv.bak/
+
+# ==================== 模型权重文件（大文件）====================
+*.pt
+*.pth
+*.onnx
+*.engine
+!yolo11n.pt
+!yolo11s.pt
+
+# ==================== 数据库文件 ====================
+*.db
+*.sqlite
+*.sqlite3
+data/*.db
+
+# ==================== 数据目录（运行时生成）====================
+data/images/
+data/exported/
+output/
+runs/
+ultralytics_settings_temp.json
+
+# ==================== 训练结果（可选保留，按需取消注释）====================
+# training_results/
+# 训练结果/
+
+# ==================== Jupyter Notebook ====================
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# ==================== 日志文件 ====================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==================== Node.js (前端部分)====================
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# ==================== 编辑器配置 ====================
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*~
+.project
+.pydevproject
+.settings/
+
+# ==================== 操作系统文件 ====================
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.swp
+*.swo
+*~
+
+# ==================== 环境变量与密钥 ====================
+.env
+.env.local
+.env.production
+.env.*.local
+credentials.json
+secrets.yaml
+
+# ==================== 测试覆盖率 ====================
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# ==================== mypy ====================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ==================== 临时文件 ====================
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*

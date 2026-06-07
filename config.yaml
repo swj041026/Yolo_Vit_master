@@ -1,0 +1,146 @@
+# YOLO-ViT 皮肤病变检测系统 - 统一配置文件
+# 使用方法: from config import CONFIG (Python) 或直接读取此文件
+
+# ==================== 模型配置 ====================
+model:
+  # 模型路径设置
+  # - "auto": 自动搜索（默认）
+  # - 自定义路径: "/path/to/your/model.pt"
+  # - 环境变量: YOLO_VIT_MODEL_PATH (优先级最高)
+  path: "auto"
+
+  # 设备选择
+  # - "auto": 自动检测 CUDA/CPU (推荐)
+  # - "cuda:0": 使用第一个 GPU
+  # - "cpu": 强制使用 CPU
+  device: "auto"
+
+  # 预训练模型候选列表（按优先级排序）
+  search_paths:
+    - "training_results/improved_stage2_refined/weights/best.pt"
+    - "training_results/improved_stage2_enhanced/weights/best.pt"
+    - "training_results/improved_stage2/weights/best.pt"
+    - "training_results/improved_stage1/weights/best.pt"
+    - "training_results/baseline_single_stage/weights/best.pt"
+    - "yolo11s.pt"
+    - "yolo11n.pt"
+
+# ==================== 推理参数 ====================
+inference:
+  # 置信度阈值 (0.05-0.95)
+  # 值越低检测越敏感，值越高越严格
+  confidence_threshold: 0.25
+
+  # IoU 重叠阈值 (0.1-0.9)
+  # 用于去除重复检测框
+  iou_threshold: 0.45
+
+  # 输入图像尺寸
+  image_size: 640
+
+  # 最大检测数量
+  max_detections: 300
+
+# ==================== 服务器配置 ====================
+server:
+  host: "127.0.0.1"
+  port: 7862
+
+  # 是否公开分享 (Gradio share link)
+  share: false
+
+  # 显示详细错误信息
+  show_error: true
+
+  # 并发限制
+  concurrency_limit: 1
+  max_queue_size: 20
+
+# ==================== 数据存储配置 ====================
+data:
+  # 数据目录
+  base_dir: "./data"
+
+  # 数据库文件名
+  database_name: "detection_history.db"
+
+  # 图像存储子目录
+  images_subdir: "images"
+
+  # 导出数据目录
+  export_dir: "exported"
+
+  # 历史记录分页大小
+  page_size: 3
+
+# ==================== 日志配置 ====================
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+
+  # 是否输出到控制台
+  console_output: true
+
+  # 日志文件路径 (空则不保存到文件)
+  file_path: ""
+
+  # Ultralytics 详细程度
+  ultralytics_verbose: false
+
+# ==================== UI 配置 ====================
+ui:
+  # Gradio 主题
+  theme: "Soft"  # Soft, Default, Base, Monochrome
+
+  # 主题主色调
+  primary_hue: "indigo"
+
+  # 最大文件上传大小 (MB)
+  max_file_size_mb: 20
+
+  # 支持的图片格式
+  allowed_extensions:
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".bmp"
+    - ".tiff"
+    - ".webp"
+
+# ==================== 性能优化 ====================
+performance:
+  # 模型懒加载 (启动时后台加载)
+  lazy_load: true
+
+  # 模型加载超时时间 (秒)
+  load_timeout: 300
+
+  # 是否启用 AMP (自动混合精度推理)
+  amp: true
+
+  # 多线程支持
+  num_threads: 4
+
+# ==================== 安全与隐私 ====================
+security:
+  # 是否在日志中记录图像路径
+  log_image_paths: true
+
+  # 数据保留天数 (-1 表示永久保留)
+  data_retention_days: -1
+
+  # 是否允许导出包含图像的数据包
+  allow_image_export: true
+
+# ==================== 高级设置 ====================
+advanced:
+  # 自定义环境变量 (可选覆盖)
+  environment_variables:
+    YOLO_VERBOSE: "False"
+    ULTRALYTICS_SETTINGS_DISABLE: "1"
+
+  # 开发模式 (启用调试信息)
+  debug_mode: false
+
+  # 语言设置
+  language: "zh_CN"  # zh_CN, en_US
